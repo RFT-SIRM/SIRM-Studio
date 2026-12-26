@@ -9,8 +9,8 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from sirm_studio.gateway import (
-    MAX_TASK_BYTES,
     GatewayError,
+    MAX_TASK_BYTES,
     StudioGateway,
 )
 from sirm_studio.jsonutil import JSONInputError, loads_request
@@ -118,12 +118,20 @@ def create_handler(gateway: StudioGateway):
                 self._error(400, "INVALID_CONTENT_LENGTH", "Content-Length must be an integer")
                 return
             if length < 0 or length > MAX_HTTP_BODY_BYTES:
-                self._error(413, "HTTP_BODY_LIMIT_EXCEEDED", "request body exceeds the configured limit")
+                self._error(
+                    413,
+                    "HTTP_BODY_LIMIT_EXCEEDED",
+                    "request body exceeds the configured limit",
+                )
                 return
 
             raw = self.rfile.read(length)
             if len(raw) != length:
-                self._error(400, "INCOMPLETE_REQUEST_BODY", "request body ended before Content-Length")
+                self._error(
+                    400,
+                    "INCOMPLETE_REQUEST_BODY",
+                    "request body ended before Content-Length",
+                )
                 return
             try:
                 body = loads_request(raw)
@@ -155,8 +163,8 @@ def create_handler(gateway: StudioGateway):
                 self._error(400, "INVALID_REQUEST", str(exc))
 
         def log_message(self, format: str, *args: Any) -> None:
-            # Avoid logging request bodies, headers, query data, or key material.
-            print("SIRM-Studio HTTP:", format % args)
+            # Avoid logging request paths, query strings, headers, or payloads.
+            print("SIRM-Studio HTTP request handled.")
 
     return StudioRequestHandler
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -111,7 +111,10 @@ class StudioGateway:
             "security": self.security.status(),
             "model_provider": {
                 "status": "NOT_CONFIGURED",
-                "detail": "The provider-neutral extension point exists upstream; live provider adapters are not part of this release.",
+                "detail": (
+                    "The provider-neutral extension point exists upstream; live "
+                    "provider adapters are not part of this release."
+                ),
             },
         }
 
@@ -121,7 +124,11 @@ class StudioGateway:
         except CoreTransportError as exc:
             raise GatewayError(503, "CORE_UNAVAILABLE", str(exc)) from exc
         if status_code != 200:
-            raise GatewayError(503, "CORE_CAPABILITIES_UNAVAILABLE", "SIRM-Core did not return capabilities")
+            raise GatewayError(
+                503,
+                "CORE_CAPABILITIES_UNAVAILABLE",
+                "SIRM-Core did not return capabilities",
+            )
         return {
             "service": "SIRM-Studio",
             "schema_version": 1,
@@ -156,7 +163,11 @@ class StudioGateway:
 
     def verify(self, proof_object: Any) -> tuple[int, dict[str, Any]]:
         if not isinstance(proof_object, str):
-            raise GatewayError(400, "INVALID_PROOF_OBJECT", "proof_object must be canonical JSON text")
+            raise GatewayError(
+                400,
+                "INVALID_PROOF_OBJECT",
+                "proof_object must be canonical JSON text",
+            )
         if len(proof_object.encode("utf-8")) > MAX_TASK_BYTES:
             raise GatewayError(413, "PROOF_TOO_LARGE", "proof object exceeds the 2 MiB limit")
         try:
@@ -204,17 +215,24 @@ class StudioGateway:
             raise GatewayError(
                 503,
                 "SECURITY_NOT_CONFIGURED",
-                "Configure the Studio signing seed and recipient KEM public key to enable secure exports",
+                (
+                    "Configure the Studio signing seed and recipient KEM public key "
+                    "to enable secure exports"
+                ),
             )
         run_id = response.get("run_id")
         if not isinstance(run_id, str) or not run_id:
-            raise GatewayError(502, "CORE_RESPONSE_INVALID", "SIRM-Core response has no run identifier")
+            raise GatewayError(
+                502,
+                "CORE_RESPONSE_INVALID",
+                "SIRM-Core response has no run identifier",
+            )
 
         package = {
             "format": "sirm-studio-evidence-package",
             "version": 1,
             "kind": kind,
-            "created_at_utc": datetime.now(timezone.utc).isoformat(),
+            "created_at_utc": datetime.now(UTC).isoformat(),
             "core_response": response,
         }
         payload = canonical_json_bytes(package)
@@ -222,7 +240,11 @@ class StudioGateway:
         try:
             sealed = self.security.seal(payload, associated_data=associated_data)
         except (OSError, TypeError, ValueError) as exc:
-            raise GatewayError(503, "SECURE_EXPORT_FAILED", "SIRM-Security could not seal the evidence package") from exc
+            raise GatewayError(
+                503,
+                "SECURE_EXPORT_FAILED",
+                "SIRM-Security could not seal the evidence package",
+            ) from exc
 
         evidence = response.get("evidence")
         return {

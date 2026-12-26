@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 import stat
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
 from sirm_security import KEMPublicKey, SigningKey, sign_and_seal
@@ -36,7 +35,10 @@ class SecurityMaterial:
             mode = stat.S_IMODE(seed_path.stat().st_mode)
             if mode & 0o077:
                 raise ConfigurationError(
-                    "signing seed file must not be readable or writable by group or others; use chmod 600"
+                    (
+                        "signing seed file must not be readable or writable by "
+                        "group or others; use chmod 600"
+                    )
                 )
 
         seed = seed_path.read_bytes()
@@ -66,7 +68,10 @@ class SecurityMaterial:
             return {
                 "status": "NOT_CONFIGURED",
                 "algorithms": [],
-                "detail": "Signed-and-sealed exports are disabled until operator key files are configured.",
+                "detail": (
+                    "Signed-and-sealed exports are disabled until operator key "
+                    "files are configured."
+                ),
             }
         assert self.signing_key is not None
         assert self.recipient_key is not None

@@ -23,9 +23,13 @@ def build_parser() -> argparse.ArgumentParser:
     serve_parser.add_argument("--port", type=int, default=None)
     serve_parser.add_argument("--core-url", default=None)
 
-    keys_parser = subparsers.add_parser("keys", help="manage local demonstration/deployment keys")
+    keys_parser = subparsers.add_parser(
+        "keys", help="manage local demonstration/deployment keys"
+    )
     keys_subparsers = keys_parser.add_subparsers(dest="keys_command", required=True)
-    create_parser = keys_subparsers.add_parser("create", help="create a new ML-KEM / ML-DSA key bundle")
+    create_parser = keys_subparsers.add_parser(
+        "create", help="create a new ML-KEM / ML-DSA key bundle"
+    )
     create_parser.add_argument("--output-dir", type=Path, required=True)
 
     return parser
@@ -46,7 +50,10 @@ def main(argv: list[str] | None = None) -> int:
         print("Key bundle created. Keep both private seed files outside version control.")
         for name, path in paths.items():
             print(f"{name}: {path}")
-        print("Configure SIRM_STUDIO_SIGNING_SEED_FILE and SIRM_STUDIO_RECIPIENT_KEM_PUBLIC_KEY_FILE.")
+        print(
+            "Configure SIRM_STUDIO_SIGNING_SEED_FILE and "
+            "SIRM_STUDIO_RECIPIENT_KEM_PUBLIC_KEY_FILE."
+        )
         return 0
 
     try:

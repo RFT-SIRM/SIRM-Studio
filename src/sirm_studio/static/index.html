@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="SIRM-Studio local workspace for exact computation, evidence verification, and post-quantum result protection.">
+  <title>SIRM-Studio — Verifiable Computation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070d19;
+      --panel: #0c1729;
+      --panel-2: #101f35;
+      --line: #263d5d;
+      --text: #eef5ff;
+      --muted: #91a5c1;
+      --cyan: #59d8d0;
+      --blue: #78baff;
+      --violet: #b69bff;
+      --gold: #e8c27d;
+      --green: #6ee2b4;
+      --red: #ff8b9b;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 7% -8%, rgba(63, 139, 185, .22), transparent 34rem),
+        radial-gradient(ellipse at 95% 0%, rgba(104, 81, 175, .16), transparent 32rem),
+        var(--bg);
+    }
+    button, textarea, select { font: inherit; }
+    .shell { width: min(1440px, calc(100% - 44px)); margin: 0 auto; padding: 26px 0 58px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 4px 0 25px; border-bottom: 1px solid rgba(130, 165, 205, .16); }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .mark { width: 42px; height: 42px; border: 1px solid rgba(89,216,208,.55); border-radius: 13px; display: grid; place-items: center; background: linear-gradient(145deg, rgba(89,216,208,.16), rgba(120,186,255,.08)); box-shadow: 0 0 30px rgba(89,216,208,.08); color: var(--cyan); font-weight: 900; letter-spacing: -.08em; }
+    .brand-name { font-size: 17px; font-weight: 800; letter-spacing: .01em; }
+    .brand-sub { margin-top: 3px; color: var(--muted); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .top-status { display: flex; align-items: center; gap: 10px; color: var(--muted); font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; border: 1px solid var(--line); padding: 7px 10px; background: rgba(11, 25, 43, .8); white-space: nowrap; }
+    .dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: var(--gold); box-shadow: 0 0 9px currentColor; }
+    .dot.ready { background: var(--green); }
+    .dot.down { background: var(--red); }
+    .hero { padding: 44px 0 32px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr); gap: 32px; align-items: end; }
+    .eyebrow { color: var(--cyan); font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { font-size: clamp(34px, 5vw, 57px); line-height: 1.02; letter-spacing: -.055em; margin: 12px 0 14px; max-width: 780px; }
+    .hero-copy { max-width: 760px; color: #a9bad1; font-size: 14px; line-height: 1.75; margin: 0; }
+    .hero-aside { padding: 18px 20px; border: 1px solid rgba(89,216,208,.24); border-radius: 15px; background: linear-gradient(145deg, rgba(14,42,59,.82), rgba(15,27,48,.88)); }
+    .aside-label { color: var(--cyan); font: 700 10px ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .aside-title { font-size: 18px; font-weight: 800; margin: 9px 0 6px; }
+    .aside-copy { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
+    .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 4px 0 26px; }
+    .stack-card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: linear-gradient(145deg, rgba(16,31,53,.95), rgba(9,20,36,.94)); min-height: 118px; }
+    .stack-card:after { content: ""; position: absolute; width: 100px; height: 100px; right: -35px; top: -44px; border: 1px solid rgba(120,186,255,.12); transform: rotate(45deg); }
+    .stack-card .tag { font: 700 9px ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .stack-card h2 { font-size: 17px; margin: 7px 0 5px; }
+    .stack-card p { color: var(--muted); font-size: 11px; margin: 0; line-height: 1.5; max-width: 330px; }
+    .stack-card .state { position: absolute; top: 15px; right: 15px; font: 700 9px ui-monospace, monospace; letter-spacing: .05em; color: var(--gold); }
+    .stack-card.core h2 { color: var(--blue); }
+    .stack-card.arithion h2 { color: var(--cyan); }
+    .stack-card.security h2 { color: var(--violet); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin: 30px 0 13px; }
+    .section-head h2 { font-size: 17px; letter-spacing: -.02em; margin: 0; }
+    .section-head p { color: var(--muted); margin: 4px 0 0; font-size: 11px; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+    .panel { border: 1px solid var(--line); background: rgba(11, 23, 41, .88); border-radius: 15px; padding: 19px; min-width: 0; box-shadow: 0 15px 40px rgba(0,0,0,.12); }
+    .panel-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px; }
+    .panel-title h3 { margin: 0; font-size: 14px; }
+    .small-badge { color: var(--cyan); border: 1px solid rgba(89,216,208,.28); border-radius: 999px; padding: 5px 8px; font: 700 9px ui-monospace, monospace; }
+    .hint { color: var(--muted); font-size: 11px; line-height: 1.55; margin: 0 0 13px; }
+    label { display: block; color: #b8c8df; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 12px 0 7px; }
+    select, textarea { width: 100%; border: 1px solid #2b4262; border-radius: 9px; background: #07111f; color: #dceaff; outline: none; }
+    select { padding: 10px 11px; font-size: 12px; }
+    textarea { resize: vertical; min-height: 225px; padding: 13px; font: 11px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 2; }
+    textarea:focus, select:focus { border-color: rgba(89,216,208,.75); box-shadow: 0 0 0 3px rgba(89,216,208,.08); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button { border: 1px solid rgba(89,216,208,.55); border-radius: 9px; padding: 10px 13px; background: linear-gradient(135deg, #1e756e, #155d65); color: white; font-size: 11px; font-weight: 800; cursor: pointer; transition: transform .15s ease, filter .15s ease; }
+    button:hover { filter: brightness(1.13); transform: translateY(-1px); }
+    button:disabled { opacity: .48; cursor: wait; transform: none; }
+    button.secondary { background: #142640; border-color: #385474; color: #d8e8ff; }
+    button.seal { background: linear-gradient(135deg, #554a92, #293f75); border-color: rgba(182,155,255,.55); }
+    .result-box { min-height: 190px; max-height: 430px; overflow: auto; border: 1px solid #263d5d; border-radius: 10px; background: #060e1a; padding: 13px; color: #dceaff; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .result-state { display: inline-flex; align-items: center; margin: 0 0 12px; padding: 6px 9px; border: 1px solid #35516f; background: #10233b; border-radius: 999px; font: 700 9px ui-monospace, monospace; letter-spacing: .08em; color: var(--gold); }
+    .result-state.good { color: var(--green); border-color: rgba(110,226,180,.3); background: rgba(16,62,54,.3); }
+    .trace { display: grid; gap: 7px; margin-top: 12px; }
+    .trace-row { display: grid; grid-template-columns: 25px 1fr; gap: 9px; border: 1px solid #1e3450; background: #0a1728; border-radius: 8px; padding: 8px 9px; }
+    .trace-num { color: var(--cyan); font: 700 10px ui-monospace, monospace; }
+    .trace-row strong { display: block; font-size: 10px; margin-bottom: 3px; }
+    .trace-row span { display: block; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .bottom-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+    .provider-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(130,165,205,.14); padding: 10px 0; color: var(--muted); font-size: 11px; }
+    .provider-row strong { color: #dceaff; font-size: 11px; }
+    .provider-state { color: var(--gold); font: 700 9px ui-monospace, monospace; }
+    .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 23px; margin-top: 27px; border-top: 1px solid rgba(130,165,205,.16); color: #6f839f; font-size: 10px; }
+    .footer a { color: #89b8df; text-decoration: none; }
+    @media (max-width: 960px) { .hero { grid-template-columns: 1fr; } .hero-aside { max-width: none; } }
+    @media (max-width: 780px) { .stack, .workspace, .bottom-grid { grid-template-columns: 1fr; } .shell { width: min(100% - 26px, 680px); } .topbar { align-items: flex-start; flex-direction: column; } .top-status { flex-wrap: wrap; } .hero { padding-top: 32px; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">S.</div>
+      <div>
+        <div class="brand-name">SIRM-Studio</div>
+        <div class="brand-sub">Verifiable computation workspace</div>
+      </div>
+    </div>
+    <div class="top-status">
+      <span class="pill"><i class="dot" id="core-dot"></i><span id="core-status">CHECKING CORE</span></span>
+      <span class="pill"><i class="dot" id="security-dot"></i><span id="security-status">SECURITY NOT CONFIGURED</span></span>
+      <span class="pill">LOCAL SESSION · 127.0.0.1</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">RFT-SIRM · CONTROL PLANE</div>
+      <h1>From exact computation<br>to protected evidence.</h1>
+      <p class="hero-copy">A single local workspace connecting typed mathematical execution, explicit evidence classification, and optional post-quantum result protection. The engines remain separate; every layer keeps its own responsibility and trust boundary.</p>
+    </div>
+    <aside class="hero-aside">
+      <div class="aside-label">System principle</div>
+      <div class="aside-title">Compute. Check. Protect.</div>
+      <p class="aside-copy">A calculation is labelled as a calculation. A proof is accepted only by its configured checkers. A cryptographic envelope protects the evidence bytes; it does not upgrade the underlying claim.</p>
+    </aside>
+  </section>
+
+  <section class="stack" aria-label="Integrated engine status">
+    <article class="stack-card arithion">
+      <span class="state" id="arithion-state">UPSTREAM</span>
+      <div class="tag">01 / Mathematical engine</div>
+      <h2>ARITHION</h2>
+      <p>Typed operations and exact arithmetic over supported finite domains.</p>
+    </article>
+    <article class="stack-card core">
+      <span class="state" id="core-card-state">CHECKING</span>
+      <div class="tag">02 / Execution & evidence</div>
+      <h2>SIRM-Core</h2>
+      <p>Task contracts, deterministic dispatch, dual proof verification, and audit outcomes.</p>
+    </article>
+    <article class="stack-card security">
+      <span class="state" id="security-card-state">OPTIONAL</span>
+      <div class="tag">03 / Cryptographic protection</div>
+      <h2>SIRM-Security</h2>
+      <p>ML-DSA-87 signatures and ML-KEM-1024 recipient-bound sealing.</p>
+    </article>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <h2>Execution workspace</h2>
+      <p>Submit a bounded structured task to the real SIRM-Core runtime.</p>
+    </div>
+    <span class="small-badge">EXACT INPUT · NO FLOATS</span>
+  </div>
+
+  <section class="workspace">
+    <article class="panel">
+      <div class="panel-title">
+        <h3>Mathematical task</h3>
+        <span class="small-badge">ARITHION VIA CORE</span>
+      </div>
+      <p class="hint">Use canonical integer strings for rational components. Choose an example or edit the JSON task directly.</p>
+      <label for="example">Example task</label>
+      <select id="example">
+        <option value="scalar">Q — exact rational addition</option>
+        <option value="matrix">Q — finite matrix multiplication</option>
+        <option value="gaussian">Q(i) — Gaussian-rational trace</option>
+      </select>
+      <label for="task">Structured request</label>
+      <textarea id="task" spellcheck="false"></textarea>
+      <div class="controls">
+        <button id="run">Run exact computation</button>
+        <button class="seal" id="secure-run">Compute + seal</button>
+        <button class="secondary" id="capabilities">Inspect capabilities</button>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-title">
+        <h3>Execution result</h3>
+        <span class="small-badge">CORE RESPONSE</span>
+      </div>
+      <div id="result-state" class="result-state">WAITING FOR TASK</div>
+      <div id="result" class="result-box">No task has been submitted.</div>
+      <div class="panel-title" style="margin-top:17px"><h3>Ordered execution trace</h3><span class="small-badge">SERVER TRACE</span></div>
+      <div id="trace" class="trace"><div class="hint">The trace appears after a task completes.</div></div>
+    </article>
+  </section>
+
+  <div class="bottom-grid">
+    <article class="panel">
+      <div class="panel-title"><h3>Proof-object v2 verification</h3><span class="small-badge">DUAL CHECK</span></div>
+      <p class="hint">Paste the canonical proof-object JSON text. SIRM-Core submits the same bytes to the ARITHION primary checker and independent verifier. Assumptions remain explicit.</p>
+      <label for="proof">Canonical proof-object JSON</label>
+      <textarea id="proof" style="min-height:130px" spellcheck="false" placeholder="Paste canonical ARITHION proof-object v2 JSON text here."></textarea>
+      <div class="controls">
+        <button class="secondary" id="verify">Verify proof object</button>
+        <button class="seal" id="secure-verify">Verify + seal evidence</button>
+      </div>
+      <div id="proof-result" class="result-box" style="margin-top:12px;min-height:95px">No proof verification has been submitted.</div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-title"><h3>Provider connectivity</h3><span class="small-badge">EXTENSION POINT</span></div>
+      <p class="hint">The initial Studio build does not send prompts to external language-model providers. Provider integrations require a separate adapter, explicit credentials, tool-call validation, and provider-specific tests.</p>
+      <div class="provider-row"><strong>OpenAI</strong><span class="provider-state">NOT CONNECTED</span></div>
+      <div class="provider-row"><strong>Anthropic</strong><span class="provider-state">NOT CONNECTED</span></div>
+      <div class="provider-row"><strong>Local model</strong><span class="provider-state">NOT CONNECTED</span></div>
+      <div class="provider-row"><strong>Arbitrary tool execution</strong><span class="provider-state">DISABLED</span></div>
+      <p class="hint" style="margin-top:13px">A future provider may propose a structured task. It will not be allowed to execute arbitrary code or assign its own evidence class.</p>
+    </article>
+  </div>
+
+  <footer class="footer">
+    <span>RFT — Resonant Field Theory · SIRM — Synthetic Intelligence Reasoning Model</span>
+    <span><a href="https://github.com/RFT-SIRM/ARITHION">ARITHION</a> · <a href="https://github.com/RFT-SIRM/SIRM-Core">SIRM-Core</a> · <a href="https://github.com/RFT-SIRM/SIRM-Security">SIRM-Security</a></span>
+    <span>LOCAL-FIRST · LOOPBACK ONLY</span>
+  </footer>
+</div>
+<script>
+"use strict";
+
+const examples = {
+  scalar: {
+    kind: "scalar-expression",
+    field: "Q",
+    expression: {
+      op: "add",
+      left: { op: "q", numerator: "1", denominator: "3" },
+      right: { op: "q", numerator: "2", denominator: "5" }
+    }
+  },
+  matrix: {
+    kind: "matrix",
+    operation: "multiply",
+    field: "Q",
+    left: [
+      [{ numerator: "1", denominator: "1" }, { numerator: "2", denominator: "1" }],
+      [{ numerator: "3", denominator: "1" }, { numerator: "4", denominator: "1" }]
+    ],
+    right: [
+      [{ numerator: "2", denominator: "1" }, { numerator: "0", denominator: "1" }],
+      [{ numerator: "1", denominator: "1" }, { numerator: "2", denominator: "1" }]
+    ]
+  },
+  gaussian: {
+    kind: "matrix",
+    operation: "trace",
+    field: "Q(i)",
+    left: [
+      [
+        { real: { numerator: "1", denominator: "1" }, imag: { numerator: "1", denominator: "1" } },
+        { real: { numerator: "0", denominator: "1" }, imag: { numerator: "0", denominator: "1" } }
+      ],
+      [
+        { real: { numerator: "0", denominator: "1" }, imag: { numerator: "0", denominator: "1" } },
+        { real: { numerator: "3", denominator: "1" }, imag: { numerator: "-1", denominator: "1" } }
+      ]
+    ]
+  }
+};
+
+const byId = function (id) { return document.getElementById(id); };
+const taskNode = byId("task");
+const resultNode = byId("result");
+const traceNode = byId("trace");
+const stateNode = byId("result-state");
+
+function show(node, value) {
+  node.textContent = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+}
+
+function setResultState(value, good) {
+  stateNode.textContent = value;
+  stateNode.className = good ? "result-state good" : "result-state";
+}
+
+function renderTrace(trace) {
+  traceNode.textContent = "";
+  if (!Array.isArray(trace) || trace.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "hint";
+    empty.textContent = "No trace was supplied by the upstream response.";
+    traceNode.appendChild(empty);
+    return;
+  }
+  trace.forEach(function (item) {
+    const row = document.createElement("div");
+    row.className = "trace-row";
+    const number = document.createElement("div");
+    number.className = "trace-num";
+    number.textContent = String(item.sequence).padStart(2, "0");
+    const content = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = String(item.stage || "stage") + " · " + String(item.status || "STATUS");
+    const detail = document.createElement("span");
+    detail.textContent = String(item.detail || "");
+    content.append(title, detail);
+    row.append(number, content);
+    traceNode.appendChild(row);
+  });
+}
+
+async function callApi(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    const message = data.error || (data.error_detail && data.error_detail.message) || "Request rejected";
+    const error = new Error(message);
+    error.data = data;
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}
+
+function lockButton(button, locked) {
+  button.disabled = locked;
+  button.dataset.originalText = button.dataset.originalText || button.textContent;
+  button.textContent = locked ? "PROCESSING…" : button.dataset.originalText;
+}
+
+async function submitTask(path, button, secure) {
+  lockButton(button, true);
+  setResultState("SUBMITTING TO SIRM-CORE", false);
+  show(resultNode, "The structured task is being sent to the local SIRM-Core service.");
+  traceNode.textContent = "";
+  try {
+    const payload = JSON.parse(taskNode.value);
+    const data = await callApi(path, payload);
+    setResultState(data.status || "COMPLETED", true);
+    show(resultNode, data);
+    renderTrace(data.trace);
+    if (secure) {
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = "The plaintext result is not returned by the secure-export route. The sealed artifact contains the signed evidence package.";
+      traceNode.appendChild(note);
+    }
+  } catch (error) {
+    setResultState("REQUEST REJECTED", false);
+    show(resultNode, error.data || String(error));
+    renderTrace(error.data && error.data.trace);
+  } finally {
+    lockButton(button, false);
+  }
+}
+
+async function verifyProof(path, button) {
+  lockButton(button, true);
+  show(byId("proof-result"), "Submitting proof-object v2 bytes to SIRM-Core…");
+  try {
+    const data = await callApi(path, { proof_object: byId("proof").value });
+    show(byId("proof-result"), data);
+  } catch (error) {
+    show(byId("proof-result"), error.data || String(error));
+  } finally {
+    lockButton(button, false);
+  }
+}
+
+byId("example").addEventListener("change", function (event) {
+  taskNode.value = JSON.stringify(examples[event.target.value], null, 2);
+});
+taskNode.value = JSON.stringify(examples.scalar, null, 2);
+byId("run").addEventListener("click", function (event) {
+  submitTask("/api/compute", event.currentTarget, false);
+});
+byId("secure-run").addEventListener("click", function (event) {
+  submitTask("/api/secure/compute", event.currentTarget, true);
+});
+byId("verify").addEventListener("click", function (event) {
+  verifyProof("/api/verify", event.currentTarget);
+});
+byId("secure-verify").addEventListener("click", function (event) {
+  verifyProof("/api/secure/verify", event.currentTarget);
+});
+byId("capabilities").addEventListener("click", async function () {
+  setResultState("LOADING CAPABILITIES", false);
+  try {
+    const response = await fetch("/api/capabilities");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Capabilities unavailable");
+    setResultState("LIVE CAPABILITY DOCUMENT", true);
+    show(resultNode, data);
+    traceNode.textContent = "";
+  } catch (error) {
+    setResultState("CAPABILITIES UNAVAILABLE", false);
+    show(resultNode, String(error));
+  }
+});
+
+async function refreshHealth() {
+  try {
+    const response = await fetch("/api/health", { cache: "no-store" });
+    const data = await response.json();
+    const coreReady = data.core && data.core.status === "READY";
+    const securityReady = data.security && data.security.status === "READY";
+    byId("core-status").textContent = coreReady ? "CORE READY" : "CORE NOT CONNECTED";
+    byId("core-dot").className = coreReady ? "dot ready" : "dot down";
+    byId("core-card-state").textContent = coreReady ? "READY" : "OFFLINE";
+    byId("arithion-state").textContent = coreReady ? "VIA CORE" : "NOT REACHABLE";
+    byId("security-status").textContent = securityReady ? "PQC EXPORT READY" : "SECURITY NOT CONFIGURED";
+    byId("security-dot").className = securityReady ? "dot ready" : "dot";
+    byId("security-card-state").textContent = securityReady ? "READY" : "OPTIONAL";
+  } catch (error) {
+    byId("core-status").textContent = "STUDIO API ERROR";
+    byId("core-dot").className = "dot down";
+    byId("core-card-state").textContent = "ERROR";
+  }
+}
+refreshHealth();
+</script>
+</body>
+</html>

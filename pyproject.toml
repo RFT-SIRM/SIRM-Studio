@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sirm-studio"
+version = "0.1.0a1"
+description = "Local-first orchestration workspace for exact computation, evidence control, and post-quantum result protection"
+readme = "README.md"
+license = "BUSL-1.1"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Evgeny Zaprudnov" }]
+dependencies = [
+  "sirm-core @ git+https://github.com/RFT-SIRM/SIRM-Core.git@77badf579f305140605f67cd3c3eb4a8bf0f3324",
+  "sirm-security @ git+https://github.com/RFT-SIRM/SIRM-Security.git@a70dc970ffe1c67c1b3bc1612776ca4fbda50ee4",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0,<10",
+  "ruff>=0.11,<1",
+  "build>=1.2,<2",
+]
+
+[project.scripts]
+sirm-studio = "sirm_studio.cli:main"
+
+[project.urls]
+Repository = "https://github.com/RFT-SIRM/SIRM-Studio"
+Issues = "https://github.com/RFT-SIRM/SIRM-Studio/issues"
+Architecture = "https://github.com/RFT-SIRM/SIRM-Studio/blob/main/docs/ARCHITECTURE.md"
+Security = "https://github.com/RFT-SIRM/SIRM-Studio/blob/main/docs/SECURITY.md"
+License = "https://github.com/RFT-SIRM/SIRM-Studio/blob/main/LICENSE"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sirm_studio = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

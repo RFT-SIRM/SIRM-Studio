@@ -1,10 +1,8 @@
 <h1 align="center">SIRM-Studio</h1>
 
 <p align="center">
-  <img src="docs/assets/sirm-studio-banner.svg" width="100%" alt="SIRM-Studio: exact computation, evidence orchestration, and post-quantum protection">
+  <sub>EXACT COMPUTATION / EVIDENCE ORCHESTRATION / POST-QUANTUM SECURITY</sub>
 </p>
-
-<p align="center"><strong>VERIFIABLE COMPUTATION / EVIDENCE ORCHESTRATION / POST-QUANTUM PROTECTION</strong></p>
 
 <p align="center">
   <a href="docs/ARCHITECTURE.md"><img src="docs/badges/studio-control.svg" width="151" height="31" alt="SIRM-Studio control plane"></a>&nbsp;&nbsp;

@@ -1,100 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="533" viewBox="0 0 1600 533" role="img" aria-labelledby="title desc">
-  <title id="title">SIRM-Studio</title>
-  <desc id="desc">Exact computation and verified evidence, connected through a luminous mathematical core and a post-quantum security shield.</desc>
-  <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#050b18"/><stop offset=".52" stop-color="#08172c"/><stop offset="1" stop-color="#11132a"/>
-    </linearGradient>
-    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#b4fff1"/><stop offset=".35" stop-color="#69dce9"/><stop offset=".72" stop-color="#72aefa"/><stop offset="1" stop-color="#b49aff"/>
-    </linearGradient>
-    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#61d8e9"/><stop offset="1" stop-color="#ad82ff"/></linearGradient>
-    <linearGradient id="titleFill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f5fbff"/><stop offset=".62" stop-color="#d9edff"/><stop offset="1" stop-color="#8fe4ef"/></linearGradient>
-    <radialGradient id="coreGlow"><stop stop-color="#b8fff7" stop-opacity=".72"/><stop offset=".22" stop-color="#53d7ee" stop-opacity=".32"/><stop offset="1" stop-color="#3988ff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="leftGlow"><stop stop-color="#27bccc" stop-opacity=".17"/><stop offset="1" stop-color="#27bccc" stop-opacity="0"/></radialGradient>
-    <radialGradient id="rightGlow"><stop stop-color="#8763f7" stop-opacity=".22"/><stop offset="1" stop-color="#8763f7" stop-opacity="0"/></radialGradient>
-    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#173454" stop-opacity=".08"/><stop offset="1" stop-color="#06101d" stop-opacity=".82"/></linearGradient>
-    <pattern id="microgrid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#8eb8e5" stroke-opacity=".075" stroke-width="1"/><circle cx="0" cy="0" r="1.2" fill="#8fe3ef" fill-opacity=".22"/></pattern>
-    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="11"/></filter>
-    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
-    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <rect width="1600" height="533" rx="22" fill="url(#background)"/>
-  <rect width="1600" height="533" rx="22" fill="url(#microgrid)"/>
-  <ellipse cx="190" cy="250" rx="460" ry="360" fill="url(#leftGlow)"/>
-  <ellipse cx="1200" cy="260" rx="520" ry="390" fill="url(#rightGlow)"/>
-  <g fill="none" stroke-linecap="round">
-    <path d="M0 118C285 32 430 90 690 206S1128 345 1600 120" stroke="#55b9e8" stroke-opacity=".12" stroke-width="1.5"/>
-    <path d="M0 398C280 312 480 410 700 330S1195 250 1600 410" stroke="#9b7cff" stroke-opacity=".13" stroke-width="1.5"/>
-    <path d="M0 455C290 386 505 474 755 397S1270 336 1600 465" stroke="#53c9d9" stroke-opacity=".10" stroke-width="1"/>
-    <path d="M815 0C920 100 900 208 1010 292S1300 422 1510 380" stroke="#75c5f4" stroke-opacity=".11" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="430" viewBox="0 0 1600 430" role="img" aria-labelledby="title desc">
+<title id="title">SIRM-Studio — the RFT-SIRM integration layer</title>
+<desc id="desc">A luminous computational core connects exact mathematics, evidence control, and post-quantum security in a local-first workspace.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#071321"/><stop offset=".52" stop-color="#0B1B31"/><stop offset="1" stop-color="#17172F"/>
+  </linearGradient>
+  <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#D8F2FF"/><stop offset="1" stop-color="#A9F0DC"/>
+  </linearGradient>
+  <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BFF3C7"/><stop offset="1" stop-color="#8AE6A0"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#CBEAFF"/><stop offset="1" stop-color="#9DD6FF"/></linearGradient>
+  <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E4D7FF"/><stop offset="1" stop-color="#C8B2FF"/></linearGradient>
+  <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD0DA"/><stop offset="1" stop-color="#FFA8BA"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE8A8"/><stop offset="1" stop-color="#FFD06B"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#86E7E4" stop-opacity=".34"/><stop offset=".45" stop-color="#568DEB" stop-opacity=".13"/><stop offset="1" stop-color="#568DEB" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow2"><stop stop-color="#BBA2FF" stop-opacity=".24"/><stop offset="1" stop-color="#BBA2FF" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#B5D5F3" stroke-opacity=".065" stroke-width="1"/>
+    <circle cx="0" cy="0" r="1.2" fill="#B6EDF1" fill-opacity=".2"/>
+  </pattern>
+  <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1600" height="430" rx="24" fill="url(#bg)"/>
+<rect width="1600" height="430" rx="24" fill="url(#grid)"/>
+<ellipse cx="270" cy="165" rx="480" ry="360" fill="#54C9D7" opacity=".07"/>
+<ellipse cx="1250" cy="205" rx="470" ry="360" fill="url(#glow2)"/>
+<ellipse cx="1110" cy="215" rx="440" ry="310" fill="url(#glow)"/>
+<g fill="none" stroke-linecap="round">
+  <path d="M0 83C260 10 465 45 695 143S1120 286 1600 90" stroke="#8DDDE8" stroke-opacity=".14" stroke-width="1.4"/>
+  <path d="M0 346C275 260 465 365 705 292S1215 175 1600 352" stroke="#C8B2FF" stroke-opacity=".15" stroke-width="1.5"/>
+  <path d="M790 0C880 102 890 203 1000 272S1290 382 1480 354" stroke="#9DD6FF" stroke-opacity=".12"/>
+</g>
+<g fill="#C3F1F6" opacity=".7">
+  <circle cx="100" cy="78" r="1.7"/><circle cx="380" cy="57" r="1.2"/><circle cx="625" cy="96" r="1.5"/>
+  <circle cx="780" cy="342" r="1.4"/><circle cx="890" cy="67" r="1.3"/><circle cx="1500" cy="75" r="1.5"/>
+  <circle cx="1530" cy="270" r="1.2"/><circle cx="1380" cy="390" r="1.3"/>
+</g>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect x="86" y="72" width="252" height="28" rx="14" fill="#102B3B" stroke="#8AE6A0" stroke-opacity=".65"/>
+  <circle cx="103" cy="86" r="4.1" fill="url(#mint)"/>
+  <text x="117" y="90.5" font-size="10.5" font-weight="700" letter-spacing="2.1" fill="#BFF3C7">RFT-SIRM / INTEGRATION LAYER</text>
+  <text x="82" y="190" font-size="68" font-weight="760" letter-spacing="1.7" fill="url(#title)">SIRM-STUDIO</text>
+  <path d="M86 212H630" stroke="url(#mint)" stroke-width="3" stroke-linecap="round"/>
+  <text x="87" y="252" fill="#E5F0FF" font-size="19" font-weight="630" letter-spacing="1.1">EXACT COMPUTATION  ·  EVIDENCE ORCHESTRATION</text>
+  <text x="87" y="286" fill="#93B2D0" font-size="15.5" font-weight="520" letter-spacing="1.6">POST-QUANTUM SECURITY  /  LOCAL-FIRST CONTROL</text>
+  <g transform="translate(88 333)">
+    <rect width="154" height="30" rx="15" fill="#CBEAFF" fill-opacity=".95"/>
+    <circle cx="16" cy="15" r="4" fill="#2D7FC1"/>
+    <text x="29" y="19.1" font-size="10.5" font-weight="750" letter-spacing=".9" fill="#173B57">COMPUTE</text>
+    <rect x="166" width="148" height="30" rx="15" fill="#E4D7FF" fill-opacity=".95"/>
+    <circle cx="182" cy="15" r="4" fill="#7354B8"/>
+    <text x="195" y="19.1" font-size="10.5" font-weight="750" letter-spacing=".9" fill="#382558">EVIDENCE</text>
+    <rect x="326" width="144" height="30" rx="15" fill="#FFD0DA" fill-opacity=".95"/>
+    <circle cx="342" cy="15" r="4" fill="#BA4969"/>
+    <text x="355" y="19.1" font-size="10.5" font-weight="750" letter-spacing=".9" fill="#5C2336">SEAL</text>
   </g>
-  <g fill="#9ce8f5" opacity=".65">
-    <circle cx="85" cy="94" r="1.7"/><circle cx="320" cy="70" r="1.2"/><circle cx="470" cy="152" r="1.4"/><circle cx="670" cy="62" r="1.5"/>
-    <circle cx="760" cy="435" r="1.5"/><circle cx="890" cy="72" r="1.2"/><circle cx="1510" cy="75" r="1.6"/><circle cx="1550" cy="290" r="1.4"/>
+</g>
+<!-- module connections -->
+<g fill="none" stroke-linecap="round">
+  <path d="M950 105C1015 120 1037 157 1088 190" stroke="#9DD6FF" stroke-opacity=".66" stroke-width="2.2"/>
+  <path d="M1327 105C1265 119 1243 158 1194 190" stroke="#8AE6A0" stroke-opacity=".68" stroke-width="2.2"/>
+  <path d="M1358 317C1286 300 1246 269 1196 243" stroke="#FFA8BA" stroke-opacity=".7" stroke-width="2.2"/>
+  <path d="M948 105C1015 120 1037 157 1088 190" stroke="#9DD6FF" stroke-opacity=".18" stroke-width="8" filter="url(#soft)"/>
+  <path d="M1327 105C1265 119 1243 158 1194 190" stroke="#8AE6A0" stroke-opacity=".2" stroke-width="8" filter="url(#soft)"/>
+  <path d="M1358 317C1286 300 1246 269 1196 243" stroke="#FFA8BA" stroke-opacity=".2" stroke-width="8" filter="url(#soft)"/>
+</g>
+<!-- orbiting computational core -->
+<g filter="url(#shadow)">
+  <circle cx="1142" cy="214" r="190" fill="url(#glow)"/>
+  <ellipse cx="1142" cy="214" rx="220" ry="83" transform="rotate(-22 1142 214)" fill="none" stroke="#8DDDE8" stroke-opacity=".6" stroke-width="1.6"/>
+  <ellipse cx="1142" cy="214" rx="220" ry="83" transform="rotate(57 1142 214)" fill="none" stroke="#C8B2FF" stroke-opacity=".48" stroke-width="1.5"/>
+  <ellipse cx="1142" cy="214" rx="166" ry="62" transform="rotate(90 1142 214)" fill="none" stroke="#9DD6FF" stroke-opacity=".24" stroke-width="1"/>
+  <path d="M1142 32V396M945 214H1340" stroke="#8DDDE8" stroke-opacity=".15" stroke-width="1"/>
+  <path d="M1028 91 1256 337M1256 91 1028 337" stroke="#9DD6FF" stroke-opacity=".09" stroke-width="1"/>
+  <path d="M1142 85 1261 154 1261 275 1142 344 1023 275 1023 154Z" fill="#0C2439" fill-opacity=".76" stroke="url(#blue)" stroke-width="2.8"/>
+  <path d="M1142 85 1142 214 1023 275M1142 214 1261 275M1142 214 1142 344" fill="none" stroke="#BFF3C7" stroke-opacity=".85" stroke-width="2"/>
+  <path d="M1023 154 1142 214 1261 154M1023 275 1142 214 1261 275" fill="none" stroke="#C8B2FF" stroke-opacity=".8" stroke-width="1.6"/>
+  <path d="M1082 120 1201 189 1201 239 1082 308 1082 189 1201 120" fill="none" stroke="#FFD06B" stroke-opacity=".6" stroke-width="1.2"/>
+  <path d="M1082 120 1142 154 1201 120M1082 189 1142 214 1201 189M1082 239 1142 274 1201 239" fill="none" stroke="#9DD6FF" stroke-opacity=".56" stroke-width="1.1"/>
+  <path d="M1142 174 1178 195V233L1142 254 1106 233V195Z" fill="#BFF3C7" fill-opacity=".09" stroke="#BFF3C7" stroke-width="1.5"/>
+  <circle cx="1142" cy="214" r="19" fill="#8DDDE8" fill-opacity=".22" filter="url(#blur)"/>
+  <circle cx="1142" cy="214" r="6" fill="#F2FFFD"/>
+  <circle cx="1142" cy="214" r="2.4" fill="#FFFFFF"/>
+</g>
+<!-- component nodes -->
+<g filter="url(#shadow)" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <g transform="translate(820 82)">
+    <rect width="190" height="48" rx="15" fill="#10263D" stroke="#9DD6FF" stroke-width="1.4"/>
+    <circle cx="25" cy="24" r="12.5" fill="url(#blue)"/>
+    <path d="M19 24h12M25 18v12M21 20l8 8M29 20l-8 8" stroke="#173B57" stroke-width="1.45" stroke-linecap="round"/>
+    <text x="48" y="29" font-size="13.5" font-weight="750" letter-spacing="1.15" fill="#EAF6FF">ARITHION</text>
+    <circle cx="174" cy="24" r="3" fill="#9DD6FF"/>
   </g>
-  <g transform="translate(150 246)">
-    <path d="M0-34 30-17 30 18 0 35 -30 18 -30-17Z" fill="#091b30" fill-opacity=".7" stroke="url(#ice)" stroke-width="2.4" filter="url(#shadow)"/>
-    <path d="M-17 11 0-20 17 11ZM0-20V20M-17 11H17" fill="none" stroke="#b8fff3" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="0" cy="-20" r="2.4" fill="#d8fff8"/>
+  <g transform="translate(1300 82)">
+    <rect width="210" height="48" rx="15" fill="#102C30" stroke="#8AE6A0" stroke-width="1.4"/>
+    <circle cx="25" cy="24" r="12.5" fill="url(#mint)"/>
+    <path d="M19 24h12M25 18v12M20.5 20 29.5 28M29.5 20 20.5 28" stroke="#123B24" stroke-width="1.45" stroke-linecap="round"/>
+    <text x="48" y="29" font-size="13.2" font-weight="750" letter-spacing="1.05" fill="#EDFFF0">SIRM-CORE</text>
+    <circle cx="194" cy="24" r="3" fill="#8AE6A0"/>
   </g>
-  <g font-family="Inter, Segoe UI, Arial, sans-serif">
-    <text x="205" y="260" fill="url(#titleFill)" font-size="50" font-weight="750" letter-spacing="2.4">SIRM-STUDIO</text>
-    <rect x="207" y="281" width="430" height="3" rx="1.5" fill="url(#ice)" opacity=".88"/>
-    <text x="207" y="322" fill="#e5f1ff" font-size="19" font-weight="620" letter-spacing="1.35">EXACT COMPUTATION  ·  VERIFIED EVIDENCE</text>
-    <text x="207" y="366" fill="#87a7c9" font-size="15" font-weight="500" letter-spacing="1.8">ARITHION  /  SIRM-CORE  /  SIRM-SECURITY</text>
-    <path d="M207 400H490" stroke="#77c6e7" stroke-opacity=".22" stroke-width="1"/>
-    <text x="207" y="427" fill="#6286ab" font-size="12" font-weight="600" letter-spacing="2.5">RFT-SIRM  ·  LOCAL-FIRST CONTROL PLANE</text>
+  <g transform="translate(1320 307)">
+    <rect width="190" height="48" rx="15" fill="#301E32" stroke="#FFA8BA" stroke-width="1.4"/>
+    <circle cx="25" cy="24" r="12.5" fill="url(#rose)"/>
+    <path d="M25 14.8 32 18v5.2c0 4-2.9 6.8-7 9-4.1-2.2-7-5-7-9V18Z" fill="none" stroke="#5C2336" stroke-width="1.25"/>
+    <path d="m21.5 23.5 2.2 2.1 4.1-4.4" fill="none" stroke="#5C2336" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="48" y="29" font-size="12.3" font-weight="750" letter-spacing=".85" fill="#FFF0F4">SIRM-SECURITY</text>
+    <circle cx="174" cy="24" r="3" fill="#FFA8BA"/>
   </g>
-  <g fill="none" stroke-linecap="round">
-    <path d="M660 242C760 180 820 190 920 250S1112 300 1240 240" stroke="#46dce6" stroke-opacity=".48" stroke-width="3" filter="url(#soft)"/>
-    <path d="M660 242C760 180 820 190 920 250S1112 300 1240 240" stroke="url(#violet)" stroke-opacity=".8" stroke-width="1.8"/>
-    <path d="M660 277C770 226 820 252 930 296S1110 322 1260 285" stroke="#55b6ff" stroke-opacity=".30" stroke-width="2"/>
-  </g>
-  <g filter="url(#shadow)">
-    <circle cx="1080" cy="230" r="245" fill="url(#coreGlow)"/>
-    <ellipse cx="1080" cy="221" rx="255" ry="104" transform="rotate(-20 1080 221)" fill="none" stroke="#6fd9f4" stroke-opacity=".72" stroke-width="1.8"/>
-    <ellipse cx="1080" cy="221" rx="255" ry="104" transform="rotate(48 1080 221)" fill="none" stroke="#ad92ff" stroke-opacity=".54" stroke-width="1.6"/>
-    <ellipse cx="1080" cy="221" rx="205" ry="82" transform="rotate(90 1080 221)" fill="none" stroke="#8acaff" stroke-opacity=".30" stroke-width="1"/>
-    <path d="M1080 31V393" stroke="#71e6f2" stroke-opacity=".24" stroke-width="1.5"/>
-    <path d="M870 221H1290" stroke="#71e6f2" stroke-opacity=".16" stroke-width="1"/>
-    <g fill="#d8fff9" stroke="#8beaf1" stroke-width="1.5">
-      <circle cx="850" cy="139" r="5"/><circle cx="1280" cy="105" r="5"/><circle cx="1260" cy="329" r="4.5"/><circle cx="905" cy="355" r="4"/>
-    </g>
-    <g fill="none" stroke="url(#ice)" stroke-linejoin="round">
-      <path d="M1080 72 1228 156 1228 325 1080 410 932 325 932 156Z" stroke-width="3.2"/>
-      <path d="M1080 72 1080 240 932 325M1080 240 1228 325M1080 240 1080 410" stroke-width="2.4"/>
-      <path d="M932 156 1080 240 1228 156M932 325 1080 240 1228 325" stroke-opacity=".76" stroke-width="1.7"/>
-      <path d="M1006 114 1154 198 1154 283 1006 367 1006 198 1154 114" stroke="#a9c5ff" stroke-opacity=".72" stroke-width="1.4"/>
-      <path d="M1006 114 1080 156 1154 114M1006 198 1080 240 1154 198M1006 283 1080 325 1154 283" stroke-opacity=".64" stroke-width="1.2"/>
-    </g>
-    <path d="M1080 72 1228 156 1080 240 932 156Z" fill="#56bce8" fill-opacity=".055"/>
-    <path d="M1080 240 1228 325 1080 410 932 325Z" fill="#9b7cff" fill-opacity=".045"/>
-    <circle cx="1080" cy="240" r="26" fill="#76e9ef" opacity=".35" filter="url(#glow)"/>
-    <circle cx="1080" cy="240" r="8" fill="#e5fff9"/>
-    <circle cx="1080" cy="240" r="3" fill="#ffffff"/>
-  </g>
-  <g transform="translate(1430 270)" filter="url(#shadow)">
-    <ellipse cx="0" cy="146" rx="130" ry="24" fill="#080e22" stroke="#927bff" stroke-opacity=".48" stroke-width="1.5"/>
-    <path d="M0-120 93-78 83 35 0 113 -83 35 -93-78Z" fill="#0b1830" fill-opacity=".68" stroke="url(#violet)" stroke-width="3"/>
-    <path d="M0-91 69-61 62 25 0 83 -62 25 -69-61Z" fill="none" stroke="#8bdcff" stroke-opacity=".72" stroke-width="1.6"/>
-    <path d="M0-61 38 0 0 61 -38 0Z" fill="#68d5eb" fill-opacity=".11" stroke="#a9a2ff" stroke-width="2.4"/>
-    <path d="M0-61V61M-38 0H38M0-61 38 0 0 61 -38 0Z" fill="none" stroke="#b8f7ff" stroke-opacity=".8" stroke-width="1.3"/>
-    <circle cx="0" cy="0" r="8" fill="#e8fbff" filter="url(#soft)"/>
-  </g>
-  <g filter="url(#shadow)">
-    <path d="M760 414C820 390 940 381 1080 381S1340 390 1400 414L1375 445C1290 465 1175 475 1080 475S870 465 785 445Z" fill="#08182a" fill-opacity=".88" stroke="#4faecb" stroke-opacity=".55" stroke-width="1.6"/>
-    <path d="M785 416C860 398 965 392 1080 392S1300 398 1375 416L1358 437C1270 454 1170 461 1080 461S890 454 802 437Z" fill="#0d2940" stroke="#68c8e8" stroke-opacity=".66" stroke-width="2"/>
-    <path d="M820 416C900 405 990 401 1080 401S1260 405 1340 416" fill="none" stroke="#a0f7f1" stroke-opacity=".7" stroke-width="2"/>
-    <path d="M805 438C900 454 990 458 1080 458S1260 454 1355 438" fill="none" stroke="#a98cff" stroke-opacity=".55" stroke-width="2"/>
-  </g>
-  <g fill="none" stroke-linecap="round">
-    <ellipse cx="1080" cy="427" rx="325" ry="50" fill="url(#floor)" stroke="#5fcfe7" stroke-opacity=".48" stroke-width="2"/>
-    <ellipse cx="1080" cy="427" rx="260" ry="32" stroke="#80c7ff" stroke-opacity=".48" stroke-width="2"/>
-    <ellipse cx="1080" cy="427" rx="190" ry="19" stroke="#a48dff" stroke-opacity=".36" stroke-width="1.5"/>
-    <path d="M720 462H1500M780 478H1450M840 493H1390" stroke="#72aee8" stroke-opacity=".16" stroke-width="1"/>
-    <path d="M785 435 900 515M910 435 970 515M1040 435 1040 525M1170 435 1120 515M1300 435 1210 515M1415 435 1310 515" stroke="#70aee8" stroke-opacity=".12" stroke-width="1"/>
-  </g>
-  <path d="M0 499C360 490 520 514 800 501S1270 486 1600 501" fill="none" stroke="url(#violet)" stroke-opacity=".35" stroke-width="1.2"/>
-  <rect x="1" y="1" width="1598" height="531" rx="21" fill="none" stroke="#8fc6eb" stroke-opacity=".17"/>
+</g>
+<g fill="none" stroke-linecap="round">
+  <ellipse cx="1142" cy="385" rx="285" ry="22" stroke="#8DDDE8" stroke-opacity=".24" stroke-width="1.3"/>
+  <path d="M900 393H1510M945 405H1465" stroke="#9DD6FF" stroke-opacity=".12"/>
+</g>
+<rect x="1" y="1" width="1598" height="428" rx="23" fill="none" stroke="#A8D7ED" stroke-opacity=".19"/>
 </svg>

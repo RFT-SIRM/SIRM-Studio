@@ -21,10 +21,6 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/sirm-studio-banner.svg" width="100%" alt="SIRM-Studio integration architecture: exact computation, evidence control, and post-quantum security">
-</p>
-
-<p align="center">
   <strong>THREE ENGINES. ONE CONTROLLED WORKSPACE. EVIDENCE THAT KEEPS ITS BOUNDARIES.</strong>
 </p>
 

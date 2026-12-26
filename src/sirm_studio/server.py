@@ -8,15 +8,11 @@ from importlib.resources import files
 from typing import Any
 from urllib.parse import urlsplit
 
-from sirm_studio.gateway import (
-    MAX_TASK_BYTES,
-    GatewayError,
-    StudioGateway,
-)
-from sirm_studio.jsonutil import JSONInputError, loads_request
+import sirm_studio.gateway as core_gateway
+import sirm_studio.jsonutil as jsonutil
 
 
-MAX_HTTP_BODY_BYTES = MAX_TASK_BYTES + 64 * 1024
+MAX_HTTP_BODY_BYTES = core_gateway.MAX_TASK_BYTES + 64 * 1024
 
 
 def _json_bytes(value: dict[str, Any]) -> bytes:
@@ -29,7 +25,7 @@ def _json_bytes(value: dict[str, Any]) -> bytes:
     ).encode("utf-8")
 
 
-def create_handler(gateway: StudioGateway):
+def create_handler(gateway: core_gateway.StudioGateway):
     class StudioRequestHandler(BaseHTTPRequestHandler):
         server_version = "SIRM-Studio"
         sys_version = ""
@@ -87,7 +83,7 @@ def create_handler(gateway: StudioGateway):
             if path == "/api/capabilities":
                 try:
                     self._send_json(200, gateway.capabilities())
-                except GatewayError as exc:
+                except core_gateway.GatewayError as exc:
                     self._error(exc.status_code, exc.code, str(exc))
                 return
             self._error(404, "ENDPOINT_NOT_FOUND", "unknown Studio endpoint")
@@ -134,8 +130,8 @@ def create_handler(gateway: StudioGateway):
                 )
                 return
             try:
-                body = loads_request(raw)
-            except JSONInputError as exc:
+                body = jsonutil.loads_request(raw)
+            except jsonutil.JSONInputError as exc:
                 self._error(400, "INVALID_JSON", str(exc))
                 return
 
@@ -157,7 +153,7 @@ def create_handler(gateway: StudioGateway):
                     self._send_json(status, result)
                 else:
                     self._send_json(200, gateway.secure_verify(body["proof_object"]))
-            except GatewayError as exc:
+            except core_gateway.GatewayError as exc:
                 self._error(exc.status_code, exc.code, str(exc))
             except (TypeError, ValueError) as exc:
                 self._error(400, "INVALID_REQUEST", str(exc))
@@ -169,7 +165,7 @@ def create_handler(gateway: StudioGateway):
     return StudioRequestHandler
 
 
-def serve(gateway: StudioGateway, *, host: str = "127.0.0.1", port: int = 8770) -> None:
+def serve(gateway: core_gateway.StudioGateway, *, host: str = "127.0.0.1", port: int = 8770) -> None:
     if host != "127.0.0.1":
         raise ValueError("this release can bind only to 127.0.0.1")
     server = ThreadingHTTPServer((host, port), create_handler(gateway))

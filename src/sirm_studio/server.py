@@ -165,7 +165,12 @@ def create_handler(gateway: core_gateway.StudioGateway):
     return StudioRequestHandler
 
 
-def serve(gateway: core_gateway.StudioGateway, *, host: str = "127.0.0.1", port: int = 8770) -> None:
+def serve(
+    gateway: core_gateway.StudioGateway,
+    *,
+    host: str = "127.0.0.1",
+    port: int = 8770,
+) -> None:
     if host != "127.0.0.1":
         raise ValueError("this release can bind only to 127.0.0.1")
     server = ThreadingHTTPServer((host, port), create_handler(gateway))

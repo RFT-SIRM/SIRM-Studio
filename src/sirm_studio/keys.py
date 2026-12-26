@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
 import shutil
 import stat
+from pathlib import Path
 
 from sirm_security import KEMPrivateKey, SigningKey
 

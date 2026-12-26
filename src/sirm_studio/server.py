@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
-import json
 from typing import Any
 from urllib.parse import urlsplit
 

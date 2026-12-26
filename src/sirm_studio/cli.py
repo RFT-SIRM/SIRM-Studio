@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from dataclasses import replace
 from pathlib import Path
-import sys
 
 from sirm_studio.config import ConfigurationError, Settings
 from sirm_studio.gateway import CoreClient, StudioGateway

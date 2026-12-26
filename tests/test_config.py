@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from sirm_studio.config import ConfigurationError, Settings
@@ -30,7 +32,5 @@ def test_remote_core_url_is_rejected():
 
 
 def test_signing_key_and_recipient_key_must_be_configured_together():
-    from pathlib import Path
-
     with pytest.raises(ConfigurationError, match="both"):
         Settings(signing_seed_file=Path("signing.seed")).validate()

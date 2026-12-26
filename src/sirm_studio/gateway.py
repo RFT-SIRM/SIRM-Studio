@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from datetime import datetime, timezone
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -38,7 +40,7 @@ class CoreClient:
     @staticmethod
     def _decode(payload: bytes) -> dict[str, Any]:
         try:
-            value = __import__("json").loads(payload.decode("utf-8", errors="strict"))
+            value = json.loads(payload.decode("utf-8", errors="strict"))
         except (UnicodeDecodeError, ValueError, RecursionError) as exc:
             raise CoreTransportError("SIRM-Core returned an invalid JSON response") from exc
         if not isinstance(value, dict):
@@ -229,7 +231,7 @@ class StudioGateway:
             "evidence": evidence,
             "engine": response.get("engine"),
             "sealed_artifact": sealed,
-            "payload_sha256": __import__("hashlib").sha256(payload).hexdigest(),
+            "payload_sha256": hashlib.sha256(payload).hexdigest(),
             "payload_format": package["format"],
             "payload_version": package["version"],
             "plaintext_result_returned": False,

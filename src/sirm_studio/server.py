@@ -57,6 +57,28 @@ def create_handler(gateway: core_gateway.StudioGateway):
         def _send_json(self, status_code: int, payload: dict[str, Any]) -> None:
             self._send(status_code, _json_bytes(payload), "application/json; charset=utf-8")
 
+        def _local_host_allowed(self) -> bool:
+            host_header = self.headers.get("Host")
+            if not host_header or host_header != host_header.strip():
+                return False
+            try:
+                parsed = urlsplit("//" + host_header)
+                hostname = parsed.hostname
+                supplied_port = parsed.port
+            except ValueError:
+                return False
+            if (
+                hostname not in {"127.0.0.1", "localhost"}
+                or parsed.username is not None
+                or parsed.password is not None
+                or parsed.path
+                or parsed.query
+                or parsed.fragment
+            ):
+                return False
+            effective_port = supplied_port if supplied_port is not None else 80
+            return effective_port == self.server.server_port
+
         def _error(self, status_code: int, code: str, message: str) -> None:
             self._send_json(
                 status_code,
@@ -72,6 +94,9 @@ def create_handler(gateway: core_gateway.StudioGateway):
             )
 
         def do_GET(self) -> None:
+            if not self._local_host_allowed():
+                self._error(403, "HOST_NOT_ALLOWED", "Host must target the local Studio address")
+                return
             path = urlsplit(self.path).path
             if path in {"/", "/ui", "/index.html"}:
                 html = files("sirm_studio").joinpath("static/index.html").read_bytes()
@@ -89,6 +114,9 @@ def create_handler(gateway: core_gateway.StudioGateway):
             self._error(404, "ENDPOINT_NOT_FOUND", "unknown Studio endpoint")
 
         def do_POST(self) -> None:
+            if not self._local_host_allowed():
+                self._error(403, "HOST_NOT_ALLOWED", "Host must target the local Studio address")
+                return
             path = urlsplit(self.path).path
             if path not in {
                 "/api/compute",
@@ -100,7 +128,8 @@ def create_handler(gateway: core_gateway.StudioGateway):
                 return
 
             content_type = self.headers.get("Content-Type", "")
-            if not content_type.lower().startswith("application/json"):
+            media_type = content_type.partition(";")[0].strip().lower()
+            if media_type != "application/json":
                 self._error(415, "UNSUPPORTED_MEDIA_TYPE", "Content-Type must be application/json")
                 return
 

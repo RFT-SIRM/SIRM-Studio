@@ -7,14 +7,22 @@ import json
 from datetime import UTC, datetime
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from sirm_studio import __version__
 from sirm_studio.jsonutil import JSONInputError, canonical_json_bytes
 
 
 MAX_TASK_BYTES = 2 * 1024 * 1024
+MAX_CORE_RESPONSE_BYTES = 8 * 1024 * 1024
 PROOF_ACCEPTED_STATUSES = {"KERNEL_CHECKED", "CONDITIONALLY_KERNEL_CHECKED"}
+
+
+class _RejectRedirects(HTTPRedirectHandler):
+    """Do not let a loopback Core endpoint redirect the Studio client elsewhere."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 class CoreTransportError(RuntimeError):
@@ -36,6 +44,7 @@ class CoreClient:
     def __init__(self, base_url: str, timeout_seconds: float = 20.0) -> None:
         self.base_url = base_url.rstrip("/")
         self.timeout_seconds = timeout_seconds
+        self._opener = build_opener(_RejectRedirects())
 
     @staticmethod
     def _decode(payload: bytes) -> dict[str, Any]:
@@ -46,6 +55,22 @@ class CoreClient:
         if not isinstance(value, dict):
             raise CoreTransportError("SIRM-Core response must be a JSON object")
         return value
+
+    @staticmethod
+    def _read_response(response: Any) -> dict[str, Any]:
+        content_length = response.headers.get("Content-Length")
+        if content_length is not None:
+            try:
+                declared_length = int(content_length)
+            except ValueError as exc:
+                raise CoreTransportError("SIRM-Core returned an invalid Content-Length") from exc
+            if declared_length < 0 or declared_length > MAX_CORE_RESPONSE_BYTES:
+                raise CoreTransportError("SIRM-Core response exceeds the 8 MiB response limit")
+
+        payload = response.read(MAX_CORE_RESPONSE_BYTES + 1)
+        if len(payload) > MAX_CORE_RESPONSE_BYTES:
+            raise CoreTransportError("SIRM-Core response exceeds the 8 MiB response limit")
+        return CoreClient._decode(payload)
 
     def _request(
         self,
@@ -64,10 +89,14 @@ class CoreClient:
             method=method,
         )
         try:
-            with urlopen(request, timeout=self.timeout_seconds) as response:
-                return response.status, self._decode(response.read())
+            with self._opener.open(request, timeout=self.timeout_seconds) as response:
+                return response.status, self._read_response(response)
         except HTTPError as exc:
-            return exc.code, self._decode(exc.read())
+            if 300 <= exc.code < 400:
+                raise CoreTransportError(
+                    "SIRM-Core redirect responses are rejected"
+                ) from exc
+            return exc.code, self._read_response(exc)
         except (URLError, TimeoutError, OSError) as exc:
             raise CoreTransportError(
                 "SIRM-Core is unavailable; start its local service and check SIRM_CORE_URL"

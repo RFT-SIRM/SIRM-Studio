@@ -35,10 +35,8 @@ class SecurityMaterial:
             mode = stat.S_IMODE(seed_path.stat().st_mode)
             if mode & 0o077:
                 raise ConfigurationError(
-                    (
-                        "signing seed file must not be readable or writable by "
-                        "group or others; use chmod 600"
-                    )
+                    "signing seed file must not be readable or writable by "
+                    "group or others; use chmod 600"
                 )
 
         seed = seed_path.read_bytes()

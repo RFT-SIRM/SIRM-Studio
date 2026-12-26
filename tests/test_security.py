@@ -2,9 +2,8 @@ import json
 import os
 import stat
 
-from sirm_security import KEMPrivateKey, SealedMessage, SigningKey, open_and_verify
-
 import pytest
+from sirm_security import KEMPrivateKey, SealedMessage, SigningKey, open_and_verify
 
 from sirm_studio.config import ConfigurationError, Settings
 from sirm_studio.security import SecurityMaterial

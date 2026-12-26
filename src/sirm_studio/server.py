@@ -9,8 +9,8 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from sirm_studio.gateway import (
-    GatewayError,
     MAX_TASK_BYTES,
+    GatewayError,
     StudioGateway,
 )
 from sirm_studio.jsonutil import JSONInputError, loads_request

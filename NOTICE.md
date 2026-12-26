@@ -4,7 +4,7 @@ SIRM-Studio is an integration application. It does not relicense, absorb, or cha
 
 | Component | Pinned source | Version / revision | License |
 |---|---|---|---|
-| SIRM-Studio | This repository | 0.1.0a1 | BUSL-1.1 |
+| SIRM-Studio | This repository | 0.1.0 | BUSL-1.1 |
 | SIRM-Core | [Repository](https://github.com/RFT-SIRM/SIRM-Core) | 0.2.0, commit 77badf579f305140605f67cd3c3eb4a8bf0f3324 | BUSL-1.1 |
 | ARITHION | [Repository](https://github.com/RFT-SIRM/ARITHION) | Transitive SIRM-Core dependency, commit 57f6454d4caecd32f795beae703561c881d8bdf8 | Apache-2.0 |
 | SIRM-Security | [Repository](https://github.com/RFT-SIRM/SIRM-Security) | 0.1.0rc2, commit a70dc970ffe1c67c1b3bc1612776ca4fbda50ee4 | BUSL-1.1 |

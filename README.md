@@ -1,5 +1,9 @@
 <h1 align="center">SIRM-Studio</h1>
 
+<p align="center">
+  <img src="docs/assets/sirm-studio-banner.jpg" width="100%" alt="SIRM-Studio: exact computation, evidence orchestration, and post-quantum protection">
+</p>
+
 <p align="center"><strong>VERIFIABLE COMPUTATION / EVIDENCE ORCHESTRATION / POST-QUANTUM PROTECTION</strong></p>
 
 <p align="center">
@@ -47,7 +51,7 @@ This repository is an executable local gateway, not a claim that a complete mult
 
 ### What is deliberately not claimed
 
-- No OpenAI, Anthropic, Gemini, Grok, or local-model provider is connected by this initial Studio release. SIRM-Core currently contains a provider-neutral protocol, not live provider implementations.
+- No external or local language-model provider is connected in this release. SIRM-Core exposes a provider-neutral protocol, not live provider implementations.
 - No arbitrary model-generated Python, shell command, or executable tool call is accepted.
 - No universal mathematical correctness, zero-error AI, or proof of arbitrary user statements is claimed.
 - No hosted multi-tenant SaaS, identity provider, user authentication, remote access security, FIPS 140-3 validation, or independent cryptographic audit is supplied by this repository.
@@ -131,7 +135,7 @@ Keep recipient-kem.private.seed and studio-signing.private.seed secret and outsi
 | POST | /api/secure/compute | Compute and return a signed-and-sealed result artifact. |
 | POST | /api/secure/verify | Verify a proof object and seal the accepted verification response. |
 
-All endpoints are local operator interfaces. The service binds to loopback only. See [API reference](docs/API.md) for request and response examples.
+All endpoints are local operator interfaces. The service binds to loopback only, accepts only the local `127.0.0.1` or `localhost` Host value on its configured port, and rejects upstream redirects. See [API reference](docs/API.md) for request and response examples.
 
 ## From research system to commercial integration
 

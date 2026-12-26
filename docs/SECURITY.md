@@ -83,4 +83,8 @@ SIRM-Security's stream container is a separate archival-stream capability. Studi
 
 ## 6. Local service boundary
 
-Studio binds to 127.0.0.1 and accepts requests only from its local service address. The SIRM-Core service also runs on loopback. Do not expose these ports to a public or customer network. A reverse proxy or tunnel does not automatically make the application production-safe; a separately reviewed gateway and deployment security design are required.
+Studio binds to 127.0.0.1. For each HTTP request, it requires a Host value of 127.0.0.1 or localhost with the Studio listener's configured port; other hostnames and ports are rejected with HTTP 403. POST routes require the exact application/json media type (optional parameters such as charset are allowed).
+
+The SIRM-Core client is restricted to a loopback URL, does not follow HTTP redirects, and reads at most 8 MiB from any upstream response. These controls reduce accidental cross-origin access and unbounded response handling; they do not replace authentication or a hardened deployment gateway.
+
+The SIRM-Core service also runs on loopback. Do not expose these ports to a public or customer network. A reverse proxy or tunnel does not automatically make the application production-safe; a separately reviewed gateway and deployment security design are required.

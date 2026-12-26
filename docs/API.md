@@ -11,7 +11,7 @@ Example fields:
 ~~~json
 {
   "service": "SIRM-Studio",
-  "version": "0.1.0a1",
+  "version": "0.1.0",
   "status": "READY",
   "deployment": "LOOPBACK_ONLY",
   "core": {
@@ -96,12 +96,13 @@ Studio uses JSON error objects with a machine-readable error_detail.code. Common
 | Status | Meaning |
 |---|---|
 | 400 | Invalid JSON, duplicate fields, floating-point input, malformed task, or invalid proof request |
+| 403 | Host header is not the local Studio address and configured port |
 | 404 | Unknown Studio route |
 | 411 | Missing Content-Length |
 | 413 | Request exceeds the configured body or proof limit |
 | 415 | Content-Type is not application/json |
 | 422 | Upstream request rejected or evidence class is not eligible for secure packaging |
-| 502 | SIRM-Core is unavailable or its response cannot be used |
+| 502 | SIRM-Core is unavailable, redirects, exceeds the 8 MiB response limit, or returns an unusable response |
 | 503 | Secure export is not configured or unavailable |
 
 Studio does not accept JSON floating-point literals for task inputs. Use canonical integer strings for rational numerator and denominator fields, as required by SIRM-Core.

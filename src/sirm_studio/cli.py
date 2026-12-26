@@ -63,7 +63,11 @@ def main(argv: list[str] | None = None) -> int:
                 settings,
                 host=args.host if args.host is not None else settings.host,
                 port=args.port if args.port is not None else settings.port,
-                core_url=(args.core_url.rstrip("/") if args.core_url is not None else settings.core_url),
+                core_url=(
+                    args.core_url.rstrip("/")
+                    if args.core_url is not None
+                    else settings.core_url
+                ),
             )
             settings.validate()
         security = SecurityMaterial.from_settings(settings)

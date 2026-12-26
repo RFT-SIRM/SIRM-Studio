@@ -1,7 +1,5 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
-from urllib.error import HTTPError
-
 import pytest
 
 from sirm_studio.gateway import CoreClient, CoreTransportError, MAX_CORE_RESPONSE_BYTES

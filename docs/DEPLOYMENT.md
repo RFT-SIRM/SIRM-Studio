@@ -28,7 +28,7 @@ python -m pip install -e ".[test]"
 python -m sirm_studio serve
 ~~~
 
-Open http://127.0.0.1:8770.
+Open http://127.0.0.1:8770 (or http://localhost:8770). Requests must use one of these local hostnames and the configured Studio port; alternate hostnames and reverse-proxy access are rejected.
 
 Studio forwards mathematical and proof-verification requests to SIRM-Core. If Core is not available, the Studio dashboard remains accessible and reports the upstream state as NOT_CONNECTED.
 
@@ -45,7 +45,7 @@ Studio forwards mathematical and proof-verification requests to SIRM-Core. If Co
 
 The application reads process environment variables. It does not automatically parse .env files. Use your shell, service manager, or an approved secret-injection mechanism to provide configuration.
 
-Remote URLs, credentials in URLs, query strings, fragments, and non-loopback Core hosts are rejected by the current configuration validator.
+Remote URLs, credentials in URLs, query strings, fragments, and non-loopback Core hosts are rejected by the current configuration validator. The Core client does not follow redirects and caps upstream response reads at 8 MiB.
 
 ## Configure signed-and-sealed exports
 

@@ -41,7 +41,7 @@ These are candidate domains, not certified product claims. Current SIRM-Core cap
 
 ## 4. What not to build into the initial product
 
-- Do not advertise unimplemented GPT, Claude, Gemini, Grok, or local-model connections.
+- Do not advertise hosted or local model-provider connections until their adapters are implemented, tested, and documented.
 - Do not claim zero model errors or universal mathematical correctness.
 - Do not add a public hosted multi-tenant deployment before identity, authorization, tenant isolation, and key custody exist.
 - Do not add customer-specific financial or engineering formulas as generic capabilities without a formal contract, independently specified tests, and appropriate domain review.

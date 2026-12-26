@@ -12,8 +12,9 @@ Include the affected commit, Python version, operating system, exact reproductio
 
 ## Supported security expectations
 
-- The Studio HTTP listener must bind to loopback.
-- The Core service URL must also be loopback in this release.
+- The Studio HTTP listener must bind to loopback and validate the Host header against the local address and configured port.
+- The Core service URL must also be loopback in this release; redirects are rejected and upstream response bodies are capped at 8 MiB.
+- JSON POST routes require the application/json media type.
 - Private seeds must remain outside version control and have restrictive filesystem permissions.
 - Provider output is not trusted input and no model-provider adapter is enabled by default.
 - A successful exact computation is not a theorem.

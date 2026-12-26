@@ -96,12 +96,14 @@ Trust boundaries:
 
 ## 6. Model-provider boundary
 
-SIRM-Core exposes a provider-neutral protocol for normalized requests and proposed tool calls. The inspected source does not contain live OpenAI, Anthropic, or local-model provider implementations. Studio therefore reports providers as NOT_CONFIGURED and does not claim a natural-language-to-tool execution loop.
+SIRM-Core exposes a provider-neutral protocol for normalized requests and proposed tool calls. The pinned upstream source does not contain live hosted or local language-model provider implementations. Studio therefore reports providers as NOT_CONFIGURED and does not claim a natural-language-to-tool execution loop.
 
 When providers are added, their outputs must remain proposals. A separate Studio policy layer must parse, schema-check, budget, authorize, and route every proposed task through the same Core capability registry. The model must never assign evidence labels or bypass the Core runtime.
 
 ## 7. Process and network boundary
 
-Studio binds only to 127.0.0.1. Its configured Core URL must also use loopback HTTP. There is no authentication, authorization, tenant isolation, TLS termination, external gateway, or remote-access mode in this release.
+Studio binds only to 127.0.0.1. Its configured Core URL must also use loopback HTTP. The HTTP handler accepts only a Host value of 127.0.0.1 or localhost on the configured listener port. POST endpoints require application/json, and the Core client rejects redirects and caps upstream response reads at 8 MiB.
+
+There is no authentication, authorization, tenant isolation, TLS termination, external gateway, or remote-access mode in this release.
 
 Do not change the bind host or expose either local service to an untrusted network. A future deployment gateway requires its own reviewed authentication, authorization, TLS, tenant, quota, logging, and incident-response design.

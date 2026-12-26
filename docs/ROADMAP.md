@@ -13,7 +13,7 @@ This roadmap separates an executable local demonstration from future product com
 - Explicit health, capability, evidence, and security-configuration states.
 - Tests, CI, architecture, deployment, security, and licensing documentation.
 
-Acceptance gates: tests pass, supported requests reach the real Core service, secure routes fail closed without keys, and documentation matches the implemented route inventory.
+Acceptance gates: unit and HTTP boundary tests pass; CI starts the pinned SIRM-Core service and verifies exact Q and Q(i) requests through the Studio HTTP API; secure routes fail closed without keys; and documentation matches the implemented route inventory.
 
 ## Stage 1 — Model-provider adapters
 

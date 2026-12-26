@@ -1,7 +1,7 @@
 <h1 align="center">SIRM-Studio</h1>
 
 <p align="center">
-  <img src="docs/assets/sirm-studio-banner.jpg" width="100%" alt="SIRM-Studio: exact computation, evidence orchestration, and post-quantum protection">
+  <img src="docs/assets/sirm-studio-banner.svg" width="100%" alt="SIRM-Studio: exact computation, evidence orchestration, and post-quantum protection">
 </p>
 
 <p align="center"><strong>VERIFIABLE COMPUTATION / EVIDENCE ORCHESTRATION / POST-QUANTUM PROTECTION</strong></p>
@@ -48,12 +48,13 @@ This repository is an executable local gateway, not a claim that a complete mult
 - **Evidence-preserving responses:** EXACT_COMPUTATION, KERNEL_CHECKED, and CONDITIONALLY_KERNEL_CHECKED remain distinct. A computed value is not silently promoted to a theorem.
 - **Post-quantum result packaging:** when an operator configures a signing seed and recipient ML-KEM public key, Studio uses SIRM-Security's signed-and-sealed envelope for accepted results.
 - **Local operator interface:** a browser dashboard and JSON API run on loopback and communicate with the separately started SIRM-Core service.
+- **Live integration coverage:** CI starts the pinned SIRM-Core build and exercises Studio's HTTP API against real Q and Q(i) computations through the ARITHION adapter.
 
 ### What is deliberately not claimed
 
 - No external or local language-model provider is connected in this release. SIRM-Core exposes a provider-neutral protocol, not live provider implementations.
 - No arbitrary model-generated Python, shell command, or executable tool call is accepted.
-- No universal mathematical correctness, zero-error AI, or proof of arbitrary user statements is claimed.
+- No universal mathematical correctness, error-free automation, or proof of arbitrary user statements is claimed.
 - No hosted multi-tenant SaaS, identity provider, user authentication, remote access security, FIPS 140-3 validation, or independent cryptographic audit is supplied by this repository.
 - A SHA-256 audit chain is tamper-evident local history, not a digital signature, trusted timestamp, or immutable external ledger.
 

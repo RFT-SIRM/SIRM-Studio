@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-labelledby="title desc">
+  <title id="title">SIRM-Studio</title>
+  <desc id="desc">A technical workspace connecting exact computation, evidence verification, and post-quantum protection.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050b17"/>
+      <stop offset=".55" stop-color="#0b1830"/>
+      <stop offset="1" stop-color="#17152f"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#68ead7"/>
+      <stop offset=".55" stop-color="#6bbcf5"/>
+      <stop offset="1" stop-color="#a796ff"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7bc7fa"/>
+      <stop offset="1" stop-color="#b69bff"/>
+    </linearGradient>
+    <radialGradient id="glowA">
+      <stop offset="0" stop-color="#51d7d0" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#51d7d0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB">
+      <stop offset="0" stop-color="#9a7cff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#9a7cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" fill="none" stroke="#8db5df" stroke-opacity=".09" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.4" fill="#80c9e9" fill-opacity=".25"/>
+    </pattern>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+      <feOffset dy="6"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1400" height="420" rx="24" fill="url(#bg)"/>
+  <rect width="1400" height="420" rx="24" fill="url(#grid)"/>
+  <ellipse cx="205" cy="205" rx="260" ry="235" fill="url(#glowA)"/>
+  <ellipse cx="1260" cy="205" rx="260" ry="250" fill="url(#glowB)"/>
+  <path d="M0 342C250 280 420 435 690 355S1120 270 1400 346" fill="none" stroke="#4fcacb" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M0 365C245 303 440 455 720 376S1135 290 1400 366" fill="none" stroke="#a38bff" stroke-opacity=".11" stroke-width="2"/>
+  <g transform="translate(190 208)">
+    <circle r="132" fill="none" stroke="#6edfd5" stroke-opacity=".22" stroke-width="1.5"/>
+    <circle r="112" fill="none" stroke="#78baff" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 12"/>
+    <circle r="88" fill="#0a1b2d" fill-opacity=".72" stroke="url(#cyan)" stroke-width="2.8"/>
+    <circle r="68" fill="none" stroke="#90bff4" stroke-opacity=".2" stroke-width="1"/>
+    <path d="M0-72 18-18 72 0 18 18 0 72 -18 18 -72 0 -18-18Z" fill="none" stroke="url(#cyan)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-48-48 48 48M48-48-48 48" stroke="#83bdf1" stroke-opacity=".42" stroke-width="1.5"/>
+    <circle r="24" fill="#0c2036" stroke="#71e0d2" stroke-width="2"/>
+    <circle r="8" fill="#a8fff0" filter="url(#softGlow)"/>
+    <circle r="5" fill="#9df5e4"/>
+    <g fill="#8eeadd" stroke="#b0fff0" stroke-width="1">
+      <circle cx="0" cy="-112" r="4"/><circle cx="112" cy="0" r="4"/>
+      <circle cx="0" cy="112" r="4"/><circle cx="-112" cy="0" r="4"/>
+    </g>
+  </g>
+  <g transform="translate(365 0)">
+    <text x="0" y="178" fill="#f2f7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="66" font-weight="800" letter-spacing="4">SIRM-STUDIO</text>
+    <rect x="2" y="204" width="510" height="3" rx="1.5" fill="url(#cyan)"/>
+    <text x="2" y="250" fill="#b9cce5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" letter-spacing="2.6">EXACT COMPUTATION</text>
+    <text x="2" y="284" fill="#b9cce5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" letter-spacing="2.6">EVIDENCE ORCHESTRATION</text>
+    <text x="2" y="318" fill="#b9cce5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" letter-spacing="2.6">POST-QUANTUM PROTECTION</text>
+    <text x="2" y="370" fill="#7893b6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="2.2">RFT-SIRM  /  LOCAL-FIRST  /  LOOPBACK WORKSPACE</text>
+  </g>
+  <g transform="translate(1010 0)" filter="url(#shadow)">
+    <path d="M22 103V317" stroke="url(#violet)" stroke-width="2" stroke-opacity=".6"/>
+    <g transform="translate(22 112)">
+      <circle r="11" fill="#122c3a" stroke="#69e5d4" stroke-width="2"/>
+      <circle r="3.5" fill="#9ff4e5"/>
+      <rect x="28" y="-31" width="330" height="63" rx="12" fill="#0b1c30" fill-opacity=".88" stroke="#5fdacd" stroke-opacity=".48"/>
+      <text x="48" y="-4" fill="#f1f7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="750" letter-spacing="1">ARITHION</text>
+      <text x="48" y="17" fill="#84d9d0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" letter-spacing="1.4">EXACT MATHEMATICAL ENGINE</text>
+    </g>
+    <g transform="translate(22 210)">
+      <circle r="11" fill="#142b40" stroke="#78baff" stroke-width="2"/>
+      <circle r="3.5" fill="#a7d6ff"/>
+      <rect x="28" y="-31" width="330" height="63" rx="12" fill="#0b1c30" fill-opacity=".88" stroke="#78baff" stroke-opacity=".48"/>
+      <text x="48" y="-4" fill="#f1f7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="750" letter-spacing="1">SIRM-CORE</text>
+      <text x="48" y="17" fill="#9ac6f4" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" letter-spacing="1.4">EXECUTION AND EVIDENCE</text>
+    </g>
+    <g transform="translate(22 308)">
+      <circle r="11" fill="#231d43" stroke="#b59cff" stroke-width="2"/>
+      <circle r="3.5" fill="#d4c5ff"/>
+      <rect x="28" y="-31" width="330" height="63" rx="12" fill="#0b1c30" fill-opacity=".88" stroke="#b59cff" stroke-opacity=".48"/>
+      <text x="48" y="-4" fill="#f1f7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="750" letter-spacing="1">SIRM-SECURITY</text>
+      <text x="48" y="17" fill="#c7b8ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" letter-spacing="1.4">SIGNED AND SEALED EVIDENCE</text>
+    </g>
+  </g>
+</svg>
